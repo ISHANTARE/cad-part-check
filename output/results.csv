@@ -1,0 +1,161 @@
+photo,part_id,part_name,status,score,check_by_eye,outline,cad_match,twin_match,shift_x_px,shift_y_px
+BG_00,1,side_cover,not visible,,,,,,,
+BG_00,2,box,present,0.92,,0.74,0.56,,0.0,-2.5
+BG_00,3,slanted_plate,not visible,,,,,,,
+BG_00,4,small_washer_2,not visible,,,,,,,
+BG_00,5,small_washer_1,not visible,,,,,,,
+BG_00,6,large_washer_5,present,0.98,,0.65,0.68,0.85,-7.6,2.5
+BG_00,7,large_washer_4,present,0.99,,0.68,0.74,0.86,-12.6,-7.6
+BG_00,8,large_washer_3,present,0.98,,0.65,0.70,0.82,12.6,5.0
+BG_00,9,large_washer_2,present,1.00,,0.78,0.83,0.75,0.0,2.5
+BG_00,10,large_washer_1,present,1.00,,0.91,0.83,0.87,7.6,-2.5
+BG_00,11,M10_nuts_5,not visible,,,,,,,
+BG_00,12,M10_nuts_4,not visible,,,,,,,
+BG_00,13,M10_nuts_3,not visible,,,,,,,
+BG_00,14,M10_nuts_2,not visible,,,,,,,
+BG_00,15,M10_nuts_1,not visible,,,,,,,
+BG_00,16,M8_nuts_3,present,0.95,,0.53,0.75,,7.6,-2.5
+BG_00,17,M8_nuts_6,not visible,,,,,,,
+BG_00,18,M8_nuts_5,not visible,,,,,,,
+BG_00,19,M8_nuts_4,not visible,,,,,,,
+BG_00,20,M8_nuts_1,not visible,,,,,,,
+BG_00,21,M8_nuts_2,not visible,,,,,,,
+BG_00,22,hex nut style 1 gradeab_iso-7_BRep_1.019,present,0.95,,0.52,0.70,0.85,0.0,5.0
+BG_00,23,hex nut style 1 gradeab_iso-7_BRep_1.020,present,0.96,,0.49,0.72,0.85,-5.0,-7.6
+BG_00,24,hex nut style 1 gradeab_iso-7_BRep_1.021,present,0.97,,0.49,0.75,0.86,15.1,-2.5
+BG_00,25,hex nut style 1 gradeab_iso-7_BRep_1.017,present,0.90,,0.40,0.69,0.86,-20.2,5.0
+BG_00,26,hex nut style 1 gradeab_iso-7_BRep_1.018,present,0.95,,0.51,0.70,0.83,-2.5,5.0
+BG_00,27,hex nut style 1 gradeab_iso-7_BRep_1.003,absent,0.01,,0.34,0.09,,,
+BG_00,28,hex nut style 1 gradeab_iso-7_BRep_1.004,not visible,,,,,,,
+BG_00,29,hex nut style 1 gradeab_iso-7_BRep_1.001,not visible,,,,,,,
+BG_00,30,hex nut style 1 gradeab_iso-7_BRep_1.002,not visible,,,,,,,
+BG_00,31,hex nut style 1 gradeab_iso-7_BRep_1.027,not visible,,,,,,,
+BG_00,32,hex nut style 1 gradeab_iso-7_BRep_1.028,present,0.97,,0.56,0.79,,-5.0,-2.5
+BG_00_TestImage,1,side_cover,not visible,,,,,,,
+BG_00_TestImage,2,box,present,0.92,,0.76,0.56,,2.5,-5.0
+BG_00_TestImage,3,slanted_plate,not visible,,,,,,,
+BG_00_TestImage,4,small_washer_2,not visible,,,,,,,
+BG_00_TestImage,5,small_washer_1,not visible,,,,,,,
+BG_00_TestImage,6,large_washer_5,present,0.98,,0.67,0.69,0.85,-7.6,5.0
+BG_00_TestImage,7,large_washer_4,present,0.99,,0.68,0.74,0.83,-12.6,-5.0
+BG_00_TestImage,8,large_washer_3,present,0.98,,0.68,0.71,0.81,12.6,2.5
+BG_00_TestImage,9,large_washer_2,present,1.00,,0.81,0.83,0.73,-2.5,2.5
+BG_00_TestImage,10,large_washer_1,absent,0.00,,0.01,0.31,0.22,,
+BG_00_TestImage,11,M10_nuts_5,not visible,,,,,,,
+BG_00_TestImage,12,M10_nuts_4,not visible,,,,,,,
+BG_00_TestImage,13,M10_nuts_3,not visible,,,,,,,
+BG_00_TestImage,14,M10_nuts_2,not visible,,,,,,,
+BG_00_TestImage,15,M10_nuts_1,not visible,,,,,,,
+BG_00_TestImage,16,M8_nuts_3,present,0.95,,0.53,0.75,,10.1,-12.6
+BG_00_TestImage,17,M8_nuts_6,not visible,,,,,,,
+BG_00_TestImage,18,M8_nuts_5,not visible,,,,,,,
+BG_00_TestImage,19,M8_nuts_4,not visible,,,,,,,
+BG_00_TestImage,20,M8_nuts_1,not visible,,,,,,,
+BG_00_TestImage,21,M8_nuts_2,not visible,,,,,,,
+BG_00_TestImage,22,hex nut style 1 gradeab_iso-7_BRep_1.019,present,0.97,,0.58,0.69,0.86,5.0,5.0
+BG_00_TestImage,23,hex nut style 1 gradeab_iso-7_BRep_1.020,present,0.97,,0.53,0.72,0.85,-7.6,-5.0
+BG_00_TestImage,24,hex nut style 1 gradeab_iso-7_BRep_1.021,absent,0.00,,0.00,0.32,0.22,,
+BG_00_TestImage,25,hex nut style 1 gradeab_iso-7_BRep_1.017,present,0.92,,0.43,0.70,0.85,-20.2,5.0
+BG_00_TestImage,26,hex nut style 1 gradeab_iso-7_BRep_1.018,present,0.96,,0.55,0.70,0.84,-2.5,7.6
+BG_00_TestImage,27,hex nut style 1 gradeab_iso-7_BRep_1.003,absent,0.01,,0.34,0.09,,,
+BG_00_TestImage,28,hex nut style 1 gradeab_iso-7_BRep_1.004,not visible,,,,,,,
+BG_00_TestImage,29,hex nut style 1 gradeab_iso-7_BRep_1.001,not visible,,,,,,,
+BG_00_TestImage,30,hex nut style 1 gradeab_iso-7_BRep_1.002,not visible,,,,,,,
+BG_00_TestImage,31,hex nut style 1 gradeab_iso-7_BRep_1.027,not visible,,,,,,,
+BG_00_TestImage,32,hex nut style 1 gradeab_iso-7_BRep_1.028,present,0.95,,0.60,0.71,,-2.5,5.0
+BG_00_TestImage2,1,side_cover,not visible,,,,,,,
+BG_00_TestImage2,2,box,present,0.92,,0.75,0.56,,2.5,-5.0
+BG_00_TestImage2,3,slanted_plate,not visible,,,,,,,
+BG_00_TestImage2,4,small_washer_2,not visible,,,,,,,
+BG_00_TestImage2,5,small_washer_1,not visible,,,,,,,
+BG_00_TestImage2,6,large_washer_5,present,0.97,,0.63,0.69,0.80,-7.6,5.0
+BG_00_TestImage2,7,large_washer_4,present,0.99,,0.67,0.74,0.81,-12.6,-5.0
+BG_00_TestImage2,8,large_washer_3,present,0.97,,0.66,0.70,0.78,12.6,5.0
+BG_00_TestImage2,9,large_washer_2,present,1.00,,0.79,0.83,0.68,-2.5,2.5
+BG_00_TestImage2,10,large_washer_1,present,0.94,,0.74,0.63,0.63,12.6,0.0
+BG_00_TestImage2,11,M10_nuts_5,not visible,,,,,,,
+BG_00_TestImage2,12,M10_nuts_4,not visible,,,,,,,
+BG_00_TestImage2,13,M10_nuts_3,not visible,,,,,,,
+BG_00_TestImage2,14,M10_nuts_2,not visible,,,,,,,
+BG_00_TestImage2,15,M10_nuts_1,not visible,,,,,,,
+BG_00_TestImage2,16,M8_nuts_3,present,0.95,,0.52,0.75,,10.1,-15.1
+BG_00_TestImage2,17,M8_nuts_6,not visible,,,,,,,
+BG_00_TestImage2,18,M8_nuts_5,not visible,,,,,,,
+BG_00_TestImage2,19,M8_nuts_4,not visible,,,,,,,
+BG_00_TestImage2,20,M8_nuts_1,not visible,,,,,,,
+BG_00_TestImage2,21,M8_nuts_2,not visible,,,,,,,
+BG_00_TestImage2,22,hex nut style 1 gradeab_iso-7_BRep_1.019,present,0.95,,0.54,0.69,0.84,2.5,5.0
+BG_00_TestImage2,23,hex nut style 1 gradeab_iso-7_BRep_1.020,present,0.95,,0.49,0.72,0.84,-7.6,-5.0
+BG_00_TestImage2,24,hex nut style 1 gradeab_iso-7_BRep_1.021,present,0.78,,0.44,0.63,0.75,-10.1,10.1
+BG_00_TestImage2,25,hex nut style 1 gradeab_iso-7_BRep_1.017,present,0.91,,0.40,0.71,0.83,-15.1,5.0
+BG_00_TestImage2,26,hex nut style 1 gradeab_iso-7_BRep_1.018,present,0.95,,0.50,0.69,0.86,-12.6,2.5
+BG_00_TestImage2,27,hex nut style 1 gradeab_iso-7_BRep_1.003,absent,0.01,,0.33,0.09,,,
+BG_00_TestImage2,28,hex nut style 1 gradeab_iso-7_BRep_1.004,not visible,,,,,,,
+BG_00_TestImage2,29,hex nut style 1 gradeab_iso-7_BRep_1.001,not visible,,,,,,,
+BG_00_TestImage2,30,hex nut style 1 gradeab_iso-7_BRep_1.002,not visible,,,,,,,
+BG_00_TestImage2,31,hex nut style 1 gradeab_iso-7_BRep_1.027,not visible,,,,,,,
+BG_00_TestImage2,32,hex nut style 1 gradeab_iso-7_BRep_1.028,present,0.94,,0.58,0.70,,-2.5,5.0
+BG_00_TestImage3,1,side_cover,not visible,,,,,,,
+BG_00_TestImage3,2,box,present,0.92,,0.74,0.56,,0.0,-2.5
+BG_00_TestImage3,3,slanted_plate,not visible,,,,,,,
+BG_00_TestImage3,4,small_washer_2,not visible,,,,,,,
+BG_00_TestImage3,5,small_washer_1,not visible,,,,,,,
+BG_00_TestImage3,6,large_washer_5,present,0.97,,0.65,0.69,0.81,-7.6,5.0
+BG_00_TestImage3,7,large_washer_4,present,0.97,,0.72,0.69,0.67,-12.6,-7.6
+BG_00_TestImage3,8,large_washer_3,present,0.97,,0.65,0.69,0.77,10.1,7.6
+BG_00_TestImage3,9,large_washer_2,present,1.00,,0.79,0.83,0.71,-2.5,2.5
+BG_00_TestImage3,10,large_washer_1,present,1.00,,0.89,0.83,0.82,7.6,-2.5
+BG_00_TestImage3,11,M10_nuts_5,not visible,,,,,,,
+BG_00_TestImage3,12,M10_nuts_4,not visible,,,,,,,
+BG_00_TestImage3,13,M10_nuts_3,not visible,,,,,,,
+BG_00_TestImage3,14,M10_nuts_2,not visible,,,,,,,
+BG_00_TestImage3,15,M10_nuts_1,not visible,,,,,,,
+BG_00_TestImage3,16,M8_nuts_3,present,0.95,,0.54,0.75,,10.1,-10.1
+BG_00_TestImage3,17,M8_nuts_6,not visible,,,,,,,
+BG_00_TestImage3,18,M8_nuts_5,not visible,,,,,,,
+BG_00_TestImage3,19,M8_nuts_4,not visible,,,,,,,
+BG_00_TestImage3,20,M8_nuts_1,not visible,,,,,,,
+BG_00_TestImage3,21,M8_nuts_2,not visible,,,,,,,
+BG_00_TestImage3,22,hex nut style 1 gradeab_iso-7_BRep_1.019,present,0.94,,0.52,0.68,0.82,0.0,7.6
+BG_00_TestImage3,23,hex nut style 1 gradeab_iso-7_BRep_1.020,present,0.94,,0.47,0.72,0.82,-7.6,-5.0
+BG_00_TestImage3,24,hex nut style 1 gradeab_iso-7_BRep_1.021,present,0.96,,0.47,0.75,0.83,7.6,2.5
+BG_00_TestImage3,25,hex nut style 1 gradeab_iso-7_BRep_1.017,absent,0.38,yes,0.40,0.54,0.61,,
+BG_00_TestImage3,26,hex nut style 1 gradeab_iso-7_BRep_1.018,present,0.95,,0.54,0.70,0.80,-2.5,5.0
+BG_00_TestImage3,27,hex nut style 1 gradeab_iso-7_BRep_1.003,absent,0.01,,0.34,0.10,,,
+BG_00_TestImage3,28,hex nut style 1 gradeab_iso-7_BRep_1.004,not visible,,,,,,,
+BG_00_TestImage3,29,hex nut style 1 gradeab_iso-7_BRep_1.001,not visible,,,,,,,
+BG_00_TestImage3,30,hex nut style 1 gradeab_iso-7_BRep_1.002,not visible,,,,,,,
+BG_00_TestImage3,31,hex nut style 1 gradeab_iso-7_BRep_1.027,not visible,,,,,,,
+BG_00_TestImage3,32,hex nut style 1 gradeab_iso-7_BRep_1.028,present,0.97,,0.56,0.78,,-5.0,-2.5
+TestCase2/BG_00,1,Side cover 2,not visible,,,,,,,
+TestCase2/BG_00,2,Side cover-1,present,0.90,,0.66,0.59,,1.8,1.8
+TestCase2/BG_00,3,Large_washer-2,not visible,,,,,,,
+TestCase2/BG_00,4,Large_washer-3,not visible,,,,,,,
+TestCase2/BG_00,5,Large_washer-4,not visible,,,,,,,
+TestCase2/BG_00,6,Large_washer-5,not visible,,,,,,,
+TestCase2/BG_00,7,Large_washer-1,not visible,,,,,,,
+TestCase2/BG_00,8,Small_Washer_2,not visible,,,,,,,
+TestCase2/BG_00,9,Small_Washer_1,not visible,,,,,,,
+TestCase2/BG_00,10,Nuts_M10_5,not visible,,,,,,,
+TestCase2/BG_00,11,Nuts_M10_4,not visible,,,,,,,
+TestCase2/BG_00,12,Nuts_M10_3,not visible,,,,,,,
+TestCase2/BG_00,13,Nuts_M10_2,not visible,,,,,,,
+TestCase2/BG_00,14,Nuts_M10_1,not visible,,,,,,,
+TestCase2/BG_00,15,Bolts_M10_5,present,0.98,,0.88,0.59,0.79,0.0,0.0
+TestCase2/BG_00,16,Bolts_M10_4,not visible,,,,,,,
+TestCase2/BG_00,17,Bolts_M10_3,not visible,,,,,,,
+TestCase2/BG_00,18,Bolts_M10_2,not visible,,,,,,,
+TestCase2/BG_00,19,Bolts_M10_1,present,0.89,,0.61,0.58,0.79,-5.4,-3.6
+TestCase2/BG_00,20,Nuts_M8_6,not visible,,,,,,,
+TestCase2/BG_00,21,Nuts_M8_5,not visible,,,,,,,
+TestCase2/BG_00,22,Nuts_M8_4,not visible,,,,,,,
+TestCase2/BG_00,23,Nuts_M8_3,not visible,,,,,,,
+TestCase2/BG_00,24,Nuts_M8_2,not visible,,,,,,,
+TestCase2/BG_00,25,Nuts_M8_1,not visible,,,,,,,
+TestCase2/BG_00,26,Bolts_M8_6,not visible,,,,,,,
+TestCase2/BG_00,27,Bolts_M8_5,not visible,,,,,,,
+TestCase2/BG_00,28,Bolts_M8_4,present,0.97,,0.78,0.58,0.88,-5.4,0.0
+TestCase2/BG_00,29,Bolts_M8_3,present,0.99,,0.75,0.65,0.88,-3.6,3.6
+TestCase2/BG_00,30,Bolts_M8_2,absent,0.03,,0.28,0.38,0.50,,
+TestCase2/BG_00,31,Bolts_M8_1,absent,0.00,,0.15,0.26,0.31,,
+TestCase2/BG_00,32,Box,present,0.96,,0.96,0.50,,0.0,0.0

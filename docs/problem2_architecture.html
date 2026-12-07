@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Problem 2: checking position and size</title>
+<style>
+  @page { size: A4; margin: 11mm 15mm 10mm; }
+  * { box-sizing: border-box; }
+  body { font: 9.1pt/1.36 "Segoe UI", Arial, sans-serif; color: #191919; margin: 0 auto; max-width: 180mm; }
+  h1 { font-size: 17pt; line-height: 1.2; margin: 0 0 0.5mm; }
+  .sub { color: #5f5f5f; margin: 0 0 3mm; font-size: 9.8pt; }
+  h2 { font-size: 11.3pt; margin: 3.2mm 0 1mm; break-after: avoid; }
+  p { margin: 0 0 1.6mm; }
+  table { border-collapse: collapse; width: 100%; margin: 0.5mm 0 2mm; }
+  th, td { text-align: left; vertical-align: top; padding: 0.9mm 3mm 0.9mm 0; border-bottom: 0.3mm solid #dedede; }
+  th { font-weight: 600; border-bottom-color: #9a9a9a; }
+  tr { break-inside: avoid; }
+  td:first-child { font-weight: 600; width: 37mm; }
+  .fit td:first-child { width: 62mm; font-weight: 400; }
+  .diagram { width: 90%; height: auto; display: block; margin: 0 auto 1mm; break-inside: avoid; }
+  .note { color: #5f5f5f; font-size: 8.4pt; }
+  .trial { display: grid; grid-template-columns: 80mm 1fr; gap: 6mm; align-items: start; break-inside: avoid; }
+  .trial img { width: 100%; display: block; }
+  ol, ul { margin: 0 0 1.4mm; padding-left: 5mm; }
+  li { margin-bottom: 0.6mm; }
+  a { color: #1f5fbf; text-decoration: none; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; fill: #191919; }
+  svg .t { font-size: 18px; font-weight: 600; }
+  svg .b { font-size: 15px; fill: #4a4a4a; }
+  svg .k { font-size: 13px; fill: #1f5fbf; font-weight: 600; text-anchor: end; }
+  svg .a { font-size: 14px; fill: #191919; }
+  svg .line { stroke: #4a4a4a; stroke-width: 2; fill: none; marker-end: url(#tip); }
+  svg .back { stroke: #8a8a8a; stroke-width: 2; stroke-dasharray: 6 5; fill: none; marker-end: url(#tip2); }
+  svg .in { fill: #f1f1f1; stroke: #c2c2c2; stroke-width: 1.5; }
+  svg .old { fill: #e3eefc; stroke: #1f5fbf; stroke-width: 2; }
+  svg .new { fill: #ffffff; stroke: #1f5fbf; stroke-width: 2; }
+</style>
+</head>
+<body>
+
+<h1>Problem 2: checking position and size</h1>
+<p class="sub">Are the parts in the right place and the right size? High-level architecture, building on Problem 1</p>
+
+<p>Problem 1 lines up the CAD view with the photo and asks whether each part is there. Problem 2 needs the same
+alignment, accurate enough to measure with. Once we know exactly where the camera was relative to the CAD model, every
+part can be projected into the photo at its designed position. The gap between that projection and the part in the photo
+is its position or size error.</p>
+
+<h2>Architecture</h2>
+
+<svg id="diagram" class="diagram" viewBox="0 0 1000 586" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Flow from CAD model, calibration and photos through seven steps to the report">
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4a4a4a"/></marker>
+    <marker id="tip2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8a8a8a"/></marker>
+  </defs>
+
+  <rect class="in" x="40" y="6" width="280" height="62" rx="8"/>
+  <text class="t" x="56" y="32">3D CAD model</text><text class="b" x="56" y="54">part names, sizes, tolerances</text>
+  <rect class="in" x="360" y="6" width="280" height="62" rx="8"/>
+  <text class="t" x="376" y="32">Camera calibration</text><text class="b" x="376" y="54">lens and focal length, done once</text>
+  <rect class="in" x="680" y="6" width="280" height="62" rx="8"/>
+  <text class="t" x="696" y="32">Photos</text><text class="b" x="696" y="54">from one or more angles</text>
+
+  <path class="line" d="M180 68 V114"/>
+  <path class="line" d="M500 68 V91 H300 V114"/>
+  <path class="line" d="M820 68 V91 H400 V114"/>
+
+  <rect class="old" x="40" y="116" width="440" height="92" rx="8"/>
+  <text class="t" x="56" y="143">1  Find the camera position</text><text class="k" x="468" y="142">extended</text>
+  <text class="b" x="56" y="169">Rough start from AR tracking or a marker. Then move the</text>
+  <text class="b" x="56" y="190">CAD edges onto the photo edges, reference edges only.</text>
+
+  <rect class="new" x="520" y="116" width="440" height="92" rx="8"/>
+  <text class="t" x="536" y="143">2  Render the CAD from there</text><text class="k" x="948" y="142">new</text>
+  <text class="b" x="536" y="169">Outline, part ID and depth of every part, as this</text>
+  <text class="b" x="536" y="190">camera should see them if everything is right.</text>
+
+  <path class="line" d="M480 162 H518"/>
+  <path class="line" d="M740 208 V237 H180 V264"/>
+
+  <rect class="old" x="40" y="266" width="280" height="92" rx="8"/>
+  <text class="t" x="56" y="293">3  Is it there?</text><text class="k" x="308" y="292">built</text>
+  <text class="b" x="56" y="319">Outline check and DINOv2,</text><text class="b" x="56" y="340">as in Problem 1.</text>
+
+  <rect class="old" x="400" y="266" width="260" height="92" rx="8"/>
+  <text class="t" x="416" y="293">4  Measure it</text><text class="k" x="648" y="292">extended</text>
+  <text class="b" x="416" y="319">Centre, rotation and size</text><text class="b" x="416" y="340">from the fitted outline.</text>
+
+  <rect class="new" x="700" y="266" width="260" height="92" rx="8"/>
+  <text class="t" x="716" y="293">5  Pixels to millimetres</text><text class="k" x="948" y="292">new</text>
+  <text class="b" x="716" y="319">Follow the camera ray to the</text><text class="b" x="716" y="340">CAD surface. Estimate the error.</text>
+
+  <path class="line" d="M320 312 H398"/><text class="a" x="331" y="304">present</text>
+  <path class="line" d="M660 312 H698"/>
+  <path class="line" d="M180 358 V438"/><text class="a" x="126" y="404">absent</text>
+  <path class="line" d="M830 358 V438"/>
+  <path class="line" d="M270 438 V398 H480 V360"/><text class="a" x="283" y="390">found elsewhere</text>
+
+  <rect class="new" x="40" y="440" width="280" height="92" rx="8"/>
+  <text class="t" x="56" y="467">3b  Search nearby</text><text class="k" x="308" y="466">tried out</text>
+  <text class="b" x="56" y="493">Slide the check over the surface</text><text class="b" x="56" y="514">around the expected position.</text>
+
+  <rect class="old" x="400" y="440" width="220" height="92" rx="8"/>
+  <text class="t" x="416" y="467">7  Report</text><text class="k" x="608" y="466">extended</text>
+  <text class="b" x="416" y="493">Overlay on the photo,</text><text class="b" x="416" y="514">table and database.</text>
+
+  <rect class="new" x="700" y="440" width="260" height="92" rx="8"/>
+  <text class="t" x="716" y="467">6  Compare</text><text class="k" x="948" y="466">new</text>
+  <text class="b" x="716" y="493">With the part's tolerance,</text><text class="b" x="716" y="514">allowing for the measuring error.</text>
+
+  <path class="line" d="M320 486 H398"/><text class="a" x="330" y="478">missing</text>
+  <path class="line" d="M700 486 H622"/><text class="a" x="630" y="456">pass, fail</text><text class="a" x="630" y="474">or redo</text>
+  <path class="back" d="M510 532 V564 H16 V312 H38"/>
+  <text class="b" x="528" y="569">operator corrections retune the checks</text>
+</svg>
+<p class="note">Blue boxes reuse Problem 1 code, some of it extended. White boxes are new. Step 3b has been tried out on the supplied photos (see below).</p>
+
+<h2>What each step does</h2>
+<table>
+  <tr><th>Step</th><th>How</th></tr>
+  <tr><td>1 Find the camera position</td><td>The lens is calibrated once with a printed board (OpenCV ChArUco). The rough position comes from AR
+    tracking on a tablet, from a marker next to the assembly, or from a pose estimator that works from a CAD model, such as
+    MegaPose or FoundationPose (which also needs a depth image). It is then refined in 3D with the edge fit from Problem 1.
+    Only reference edges count, such as the edges of the box. Parts that are being checked stay out of it, because a misplaced
+    part would pull the alignment towards itself and hide its own error.</td></tr>
+  <tr><td>2 Render the CAD</td><td>The renderer that made the supplied mask draws the model from the position found in step 1. Besides the
+    part IDs it also outputs depth and surface direction, which step 5 needs.</td></tr>
+  <tr><td>3 Is it there?</td><td>The Problem 1 check, unchanged. Only parts that are present go on to be measured.</td></tr>
+  <tr><td>3b Search nearby</td><td>If a part is absent at its position, the same check slides over the surface around it, skipping places where
+    the CAD expects another part of that kind. A clear match means the part is misplaced. No match means it is missing.</td></tr>
+  <tr><td>4 Measure it</td><td>The outline fit already returns a shift, a rotation and a size ratio. For measuring, the edges are located to
+    a fraction of a pixel. For irregular shapes, the part is segmented (for example with SAM 2) and its shape is compared with
+    the projected one.</td></tr>
+  <tr><td>5 Pixels to millimetres</td><td>Each image point is a ray from the camera. Where it meets the CAD surface the part is mounted on, it gives
+    a position in the CAD model's own millimetres. Repeating this with slightly different camera positions and edges shows how far
+    the result can be off.</td></tr>
+  <tr><td>6 Compare</td><td>The tolerance comes from the CAD model. Without one, a default such as ISO 2768-m applies: ±0.3 mm for sizes
+    of 30 to 120 mm, ±0.5 mm for 120 to 400 mm. A part passes if its error plus the measuring error stays inside the tolerance, and
+    fails if it is clearly outside. In between, it is measured again from closer or with a gauge. ISO 14253-1 sets out such rules.
+    Rotation is ignored for round parts and ordinary bolts, where it does not matter.</td></tr>
+  <tr><td>7 Report</td><td>The Problem 1 images and table, with arrows and millimetres added, and a database for trends. When an operator
+    corrects a result, the correction becomes a new test case and is used to retune the checks.</td></tr>
+</table>
+
+<h2>A trial on the supplied photos</h2>
+<div class="trial">
+  <img src="problem2_trial.png" alt="Left wall of the box with the CAD position and the found position of part 27, and the score at each height">
+  <div>
+    <p>Problem 1 reports part 27, a bolt head on the left wall, as absent in all four photos of the first box. Sliding the
+    outline check and the CAD match down the wall (step 3b) gives one clear match, 696 px lower. It scores 0.96, against 0.01 at the CAD position. The wall
+    does have such a bolt, in a different place than the CAD shows.</p>
+    <p>If the large washers are the standard 30 mm for M10, the scale near this wall is 8 to 10 px per mm. That puts
+    it very roughly 8 cm too low.</p>
+    <p>The same photo shows why step 1 needs a camera position in 3D. The four corner washers appear 8 to 15 px further
+    out than in the CAD, which is 0.8 to 1.7 mm. Problem 1 uses a flat alignment, so it cannot tell whether the holes
+    really are further apart or the washers only look shifted because they stand in front of the surface.</p>
+    <p class="note">Reproduce with <code>python docs/problem2_trial.py</code>.</p>
+  </div>
+</div>
+
+<h2>What can be measured with which setup</h2>
+<table class="fit">
+  <tr><th>Question</th><th>One calibrated photo</th><th>Several angles or a depth camera</th></tr>
+  <tr><td>Position along the surface</td><td>Yes</td><td>Yes, more accurately</td></tr>
+  <tr><td>Width, length, diameter, rotation</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Height above the surface, such as a bolt that is not screwed in fully</td><td>Hardly. It looks like a small sideways shift</td><td>Yes</td></tr>
+  <tr><td>Parts hidden in this view (18 of 32 in the first box, 24 of 32 in TestCase2)</td><td>No</td><td>Yes, if another view shows them</td></tr>
+</table>
+
+<h2>How accurate it can be</h2>
+<p>At about 9 px per mm, an edge located to within 1 px is good to about 0.1 mm. An alignment error of 5 px already costs
+0.5 mm, so the alignment limits the accuracy more than the resolution does. A phone photo is good enough for coarse
+mistakes: a bolt in the wrong hole, a wrong bolt size, a bracket mounted upside down. Checking ±0.3 mm takes a calibrated
+industrial camera on a fixed stand, closer to the part and with even light. For anything tighter, a measuring machine or a 3D scanner
+does the measuring and the camera decides where to look. These figures are estimates from the supplied photos and need a test with
+parts of known size.</p>
+
+<h2>Order of work</h2>
+<ol>
+  <li>One fixed, calibrated camera and one view. Check the position of fasteners and the wrong-hole case. Compare with caliper
+    measurements on about 20 assemblies, including some with deliberate mistakes.</li>
+  <li>More camera angles, so that hidden parts are covered. If several views show a part, use the one that sees it best.</li>
+  <li>A depth camera or structured light for heights and tight tolerances.</li>
+</ol>
+
+<h2>Risks</h2>
+<ul>
+  <li>Edges on shiny metal move with the light. Use diffuse light and, if needed, several exposures.</li>
+  <li>The CAD model can be out of date. A difference should first go to a person, who decides whether the part or the model is wrong.</li>
+  <li>Thin or distant parts cover too few pixels. The report should ask for a closer photo of them.</li>
+</ul>
+
+<p class="note">References:
+  <a href="https://arxiv.org/abs/2212.06870">MegaPose</a>,
+  <a href="https://arxiv.org/abs/2312.08344">FoundationPose</a>,
+  <a href="https://www.iso.org/standard/7748.html">ISO 2768-1</a> (general tolerances),
+  <a href="https://www.iso.org/standard/70137.html">ISO 14253-1</a> (decision rules),
+  ISO 7093-1 / DIN 9021 (large washers, M10: 30 mm).</p>
+
+</body>
+</html>
